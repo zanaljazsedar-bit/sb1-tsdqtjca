@@ -1,0 +1,530 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  background: #0a0a0a;
+  color: #e5e5e5;
+}
+
+@layer utilities {
+  .scanline {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      to bottom,
+      transparent 50%,
+      rgba(255, 255, 255, 0.01) 51%
+    );
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 100;
+    animation: scanline 8s linear infinite;
+  }
+
+  @keyframes scanline {
+    0% {
+      transform: translateY(0);
+    }
+    100% {
+      transform: translateY(4px);
+    }
+  }
+
+  .glitch-text {
+    position: relative;
+    display: inline-block;
+    animation: glitch-main 8s infinite;
+  }
+
+  .glitch-text::before,
+  .glitch-text::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.6;
+  }
+
+  .glitch-text::before {
+    animation: glitch-before 6s infinite;
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+    transform: translate(-1px, -1px);
+  }
+
+  .glitch-text::after {
+    animation: glitch-after 5s infinite;
+    clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+    transform: translate(1px, 1px);
+  }
+
+  @keyframes glitch-main {
+    0%, 100% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-1px, 1px);
+    }
+    40% {
+      transform: translate(-1px, -1px);
+    }
+    60% {
+      transform: translate(1px, 1px);
+    }
+    80% {
+      transform: translate(1px, -1px);
+    }
+  }
+
+  @keyframes glitch-before {
+    0%, 100% {
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+      transform: translate(-1px, -1px);
+      text-shadow: 1px 0 rgba(255, 60, 60, 0.4);
+    }
+    25% {
+      clip-path: polygon(0 10%, 100% 10%, 100% 55%, 0 55%);
+      transform: translate(-1.5px, -0.5px);
+      text-shadow: 1.5px 0 rgba(255, 60, 60, 0.4);
+    }
+    50% {
+      clip-path: polygon(0 20%, 100% 20%, 100% 65%, 0 65%);
+      transform: translate(-0.5px, -1.5px);
+      text-shadow: 0.5px 0 rgba(255, 60, 60, 0.4);
+    }
+    75% {
+      clip-path: polygon(0 5%, 100% 5%, 100% 50%, 0 50%);
+      transform: translate(-1px, -1px);
+      text-shadow: 1px 0 rgba(255, 60, 60, 0.4);
+    }
+  }
+
+  @keyframes glitch-after {
+    0%, 100% {
+      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+      transform: translate(1px, 1px);
+      text-shadow: -1px 0 rgba(96, 165, 250, 0.4);
+    }
+    25% {
+      clip-path: polygon(0 50%, 100% 50%, 100% 95%, 0 95%);
+      transform: translate(0.5px, 1.5px);
+      text-shadow: -0.5px 0 rgba(96, 165, 250, 0.4);
+    }
+    50% {
+      clip-path: polygon(0 60%, 100% 60%, 100% 100%, 0 100%);
+      transform: translate(1.5px, 0.5px);
+      text-shadow: -1.5px 0 rgba(96, 165, 250, 0.4);
+    }
+    75% {
+      clip-path: polygon(0 55%, 100% 55%, 100% 98%, 0 98%);
+      transform: translate(1px, 1px);
+      text-shadow: -1px 0 rgba(96, 165, 250, 0.4);
+    }
+  }
+
+  .glitch-text-subtle {
+    position: relative;
+    display: inline-block;
+  }
+
+  .glitch-text-subtle:hover::before {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    text-shadow: 2px 0 #FF3C3C, -2px 0 #60A5FA;
+    animation: glitch-subtle 0.3s ease-in-out;
+  }
+
+  @keyframes glitch-subtle {
+    0%, 100% {
+      transform: translate(0);
+      opacity: 0;
+    }
+    50% {
+      transform: translate(-2px, 2px);
+      opacity: 0.8;
+    }
+  }
+
+  .feature-card {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #60A5FA, transparent);
+    transition: left 0.5s ease;
+  }
+
+  .feature-card:hover::before {
+    left: 100%;
+  }
+
+  .cta-button {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 100%;
+    background: rgba(96, 165, 250, 0.1);
+    transition: width 0.3s ease;
+    z-index: -1;
+  }
+
+  .cta-button:hover::before {
+    width: 100%;
+  }
+
+  .hero-cta-primary {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-cta-primary:hover {
+    animation: cta-glitch 0.3s ease;
+  }
+
+  @keyframes cta-glitch {
+    0%, 100% {
+      transform: translate(0);
+      box-shadow: none;
+    }
+    25% {
+      transform: translate(-2px, 2px);
+      box-shadow: 2px -2px 0 #FF3C3C, -2px 2px 0 #60A5FA;
+    }
+    75% {
+      transform: translate(2px, -2px);
+      box-shadow: -2px 2px 0 #FF3C3C, 2px -2px 0 #60A5FA;
+    }
+  }
+
+  .hero-cta-secondary {
+    position: relative;
+  }
+
+  .hero-cta-secondary::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 1px;
+    background: #60A5FA;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+  }
+
+  .hero-cta-secondary:hover::after {
+    width: 100%;
+  }
+
+  .partner-logo {
+    position: relative;
+    cursor: pointer;
+  }
+
+  .partner-logo:hover {
+    animation: glitch-partner 0.3s ease;
+  }
+
+  @keyframes glitch-partner {
+    0%, 100% {
+      transform: translate(0);
+      filter: none;
+    }
+    25% {
+      transform: translate(-1px, 1px);
+      filter: drop-shadow(1px 0 0 #FF3C3C) drop-shadow(-1px 0 0 #60A5FA);
+    }
+    75% {
+      transform: translate(1px, -1px);
+      filter: drop-shadow(-1px 0 0 #FF3C3C) drop-shadow(1px 0 0 #60A5FA);
+    }
+  }
+
+  .service-item:hover {
+    animation: service-glitch 0.5s ease;
+  }
+
+  @keyframes service-glitch {
+    0%, 100% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-1px, 1px);
+    }
+    40% {
+      transform: translate(1px, -1px);
+    }
+    60% {
+      transform: translate(-1px, -1px);
+    }
+    80% {
+      transform: translate(1px, 1px);
+    }
+  }
+
+  .result-card {
+    transition: all 0.5s ease;
+  }
+
+  .result-card:hover {
+    transform: translateX(8px);
+  }
+
+  .glitch-line {
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(96, 165, 250, 0.3),
+      transparent
+    );
+    animation: glitch-line-anim 3s infinite;
+  }
+
+  @keyframes glitch-line-anim {
+    0%, 100% {
+      opacity: 0.2;
+    }
+    50% {
+      opacity: 0.6;
+      box-shadow: 0 0 10px rgba(96, 165, 250, 0.3);
+    }
+  }
+
+  .problem-card:hover {
+    animation: problem-glitch 0.5s ease;
+  }
+
+  @keyframes problem-glitch {
+    0%, 100% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-1px, 1px);
+    }
+    40% {
+      transform: translate(1px, -1px);
+    }
+    60% {
+      transform: translate(-1px, -1px);
+    }
+    80% {
+      transform: translate(1px, 1px);
+    }
+  }
+
+  .glitch-number {
+    position: relative;
+  }
+
+  .glitch-number:hover {
+    animation: number-glitch 0.3s ease;
+  }
+
+  @keyframes number-glitch {
+    0%, 100% {
+      transform: translate(0);
+      text-shadow: none;
+    }
+    25% {
+      transform: translate(-2px, 2px);
+      text-shadow: 2px -2px 0 rgba(255, 60, 60, 0.3), -2px 2px 0 rgba(96, 165, 250, 0.3);
+    }
+    75% {
+      transform: translate(2px, -2px);
+      text-shadow: -2px 2px 0 rgba(255, 60, 60, 0.3), 2px -2px 0 rgba(96, 165, 250, 0.3);
+    }
+  }
+
+  .package-card {
+    transition: all 0.5s ease;
+  }
+
+  .package-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .footer-icon:hover {
+    animation: icon-pulse 0.5s ease;
+  }
+
+  @keyframes icon-pulse {
+    0%, 100% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.15);
+    }
+  }
+
+  .footer-link {
+    position: relative;
+  }
+
+  .footer-link::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1px;
+    background: #60A5FA;
+    transition: width 0.3s ease;
+  }
+
+  .footer-link:hover::after {
+    width: 100%;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-float {
+    animation: float 8s ease-in-out infinite;
+  }
+
+  .animate-float-delayed {
+    animation: float 8s ease-in-out infinite 2s;
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translate(0, 0);
+    }
+    25% {
+      transform: translate(20px, -20px);
+    }
+    50% {
+      transform: translate(-10px, 10px);
+    }
+    75% {
+      transform: translate(-20px, -10px);
+    }
+  }
+
+  .service-icon-box {
+    transition: all 0.5s ease;
+  }
+
+  .service-icon-box:hover {
+    transform: scale(1.02);
+    box-shadow: 0 20px 40px rgba(96, 165, 250, 0.15);
+  }
+
+  .pricing-card {
+    transition: all 0.5s ease;
+  }
+
+  .pricing-card:hover {
+    transform: translateY(-8px);
+  }
+
+  @keyframes countUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .counter {
+    animation: countUp 0.8s ease-out;
+  }
+
+  .glitch-text-subtle::before,
+  .glitch-text-subtle::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+  }
+
+  .glitch-text-subtle:hover::before {
+    animation: glitch-subtle-before 0.3s ease;
+  }
+
+  .glitch-text-subtle:hover::after {
+    animation: glitch-subtle-after 0.3s ease;
+  }
+
+  @keyframes glitch-subtle-before {
+    0%, 100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.3;
+      clip-path: polygon(0 0, 100% 0, 100% 45%, 0 45%);
+      transform: translate(-1px, -1px);
+      text-shadow: 1px 0 rgba(255, 60, 60, 0.5);
+    }
+  }
+
+  @keyframes glitch-subtle-after {
+    0%, 100% {
+      opacity: 0;
+    }
+    50% {
+      opacity: 0.3;
+      clip-path: polygon(0 55%, 100% 55%, 100% 100%, 0 100%);
+      transform: translate(1px, 1px);
+      text-shadow: -1px 0 rgba(96, 165, 250, 0.5);
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .glitch-text {
+    font-size: 15vw;
+  }
+}
